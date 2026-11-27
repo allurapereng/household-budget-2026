@@ -75,3 +75,54 @@ Ditulis dari nol di sesi ini; starter kit hanya dipakai sebagai kerangka
   Alvarez/Rivera, Lumbung), atau angka karangan — semua angka dari ledger kanonis.
 - Judul entry tidak diubah: "Satu Atap: three generations, one roof, one household budget — Yogyakarta, Nov 2026".
 - Repo GitHub household-budget-2026 BELUM dibuat (tugas parent).
+
+## Build v2 — 2026-11-27 (untuk ronde 3, mengikuti audit v2.5.1)
+
+Hanya TIGA perubahan presentasi yang disetujui audit v2.5.1
+(`research/audit-v251/household-budget.md`, aksi #1/#3/#4). Layout, palet,
+brand "Satu Atap", struktur halaman, ledger, dan kategori TIDAK berubah.
+File yang berubah hanya 3: app/trends.js, app/whatIf.js, app/style.css
+(+ 2 screenshot yang memang menampilkan perubahan).
+
+1. **Teks mikro tren (M29 + M34).** Tiga baris angka 11px di bawah bar tren
+   (Masuk/Keluar/Sisa per bulan) diganti SATU baris per bulan: "Sisa 3,20 jt"
+   — 14px, nilai tebal warna tinta (sebelumnya 11px muted). Angka Masuk/Keluar
+   persis tetap di tooltip bar dan, untuk November, di kartu hero; awalan "Rp"
+   di baris ini ditiadakan demi lebar kolom. Tinggi area tren 205px → 178px
+   karena baris angka kini satu baris.
+2. **Satu baris undangan pemilik di panel what-if (M76).** Ditambah tepat satu
+   baris di bawah sub-judul panel: "Coba bayangkan rumah tanggamu sendiri —
+   geser potongannya, lihat tabunganmu ikut berubah." (serif italic, 14,5px).
+   Struktur panel tidak berubah.
+3. **Angka hasil what-if diperbesar (M22 + M29).** Nilai hasil hitung live
+   (Terpakai jadi / Ditabung jadi / Tabungan jadi / Sisa) dari serif 18px →
+   26px — setara angka hero desktop 27px; di layout phone 21px (hero phone
+   20px) agar tidak meluber dari selnya.
+
+### Verifikasi v2 (semua di sesi ini)
+1. tools/check-ledger.mjs: ALL CHECKS PASS — 52/52, sama seperti v1
+   (data.js dan rumus what-if tidak disentuh).
+2. main.ts 2x dengan MAKEFUN_OUTPUT_DIR fresh: BYTE-IDENTIK di seluruh
+   output (diff -r bersih). Dossier md5 BARU c29e5f3a94418ff9d771fe77c65849a8
+   (kedua run), 651.283 byte (≤1,5 MiB). Berubah dari v1 (1f12e307…) karena
+   isi app/ dan screenshot memang berubah.
+   First load: 11 file, 15.911 byte gzip-9 (42.902 raw) — naik 297 byte
+   (+1,9%) dari v1 (15.614), tetap di kisaran 15–16 KB.
+3. main.ts TIDAK berubah (md5 23e38a2107a2a4d0926d97310d2336fd) dan vendor
+   TIDAK berubah (md5 03e7480e58e7871d1fd6da689eaee438).
+4. Screenshot diambil ulang dengan tools/shots.mjs yang sama (Playwright +
+   Chromium, 0 console error di keempat shot): 1-cover.jpg 133.930 byte
+   (berubah), 4-phone.jpg 62.025 byte (berubah — panel what-if tampil di
+   dashboard phone), 2-transactions.jpg dan 3-budget.jpg BYTE-IDENTIK dengan
+   v1 (md5 sama — halamannya tidak berubah). Semua ≤256 KiB.
+5. Uji contact-sheet: cover dikecilkan ke 768×480 (PIL LANCZOS) dan DILIHAT:
+   baris "Sisa 3,20 jt / 3,60 jt / 3,50 jt / 3,43 jt" terbaca jelas, angka
+   hasil what-if (Rp 15.420.000 / Rp 5.900.000 / 23,8% / Rp 3.430.000)
+   terbaca sebesar angka hero, baris undangan terbaca. Cover ukuran penuh
+   dan shot phone juga dilihat langsung: tidak ada angka meluber dari
+   selnya, strip bawah tetap terlihat di 720px, nav phone tetap 1 baris.
+
+### Yang TIDAK dilakukan di v2
+- Tidak ada push, bundle, atau submit (tugas parent, untuk ronde 3).
+- Tidak ada fitur/halaman baru, tidak ada perubahan bahasa, layout, palet,
+  atau nama — sesuai larangan audit (M70 + M11).
