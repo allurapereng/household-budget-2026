@@ -26,6 +26,7 @@ export function whatIfHTML() {
   return `<section class="panel whatif" aria-label="Seandainya">
     <h2>Seandainya…</h2>
     <p class="panel-sub">Potong makan di luar bulan ini — angkanya dihitung langsung dari buku kas.</p>
+    <p class="whatif-try">Coba bayangkan rumah tanggamu sendiri — geser potongannya, lihat tabunganmu ikut berubah.</p>
     <label class="slider-row">Potong <output id="cut-out" for="cut">Rp 500.000</output>
       <input id="cut" type="range" min="0" max="1200000" step="50000" value="500000">
     </label>

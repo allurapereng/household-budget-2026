@@ -90,11 +90,12 @@ input[type="range"] { width: 100%; accent-color: var(--terra); margin: 6px 0 2px
 .whatif-out { margin: 8px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
 .whatif-out div { border-top: 1px solid var(--line-soft); padding-top: 6px; }
 .whatif-out dt { font-size: 12px; color: var(--muted); }
-.whatif-out dd { margin: 0; font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--ink); }
+.whatif-out dd { margin: 0; font-family: var(--serif); font-size: 26px; font-weight: 700; color: var(--ink); }
+.whatif-try { font-family: var(--serif); font-style: italic; font-size: 14.5px; color: var(--ink); margin: 0 0 10px; }
 .whatif-out dd span { font-size: 12px; font-family: var(--sans); font-weight: 400; color: var(--muted); }
 
 /* Trend */
-.trend { display: flex; align-items: flex-end; gap: 10px; height: 205px; }
+.trend { display: flex; align-items: flex-end; gap: 10px; height: 178px; }
 .trend-col { flex: 1; text-align: center; }
 .trend-bars { display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 122px; }
 .trend-bar { width: 16px; border-radius: 3px 3px 0 0; }
@@ -102,7 +103,8 @@ input[type="range"] { width: 100%; accent-color: var(--terra); margin: 6px 0 2px
 .b-spent { background: var(--terra); }
 .b-saved { background: var(--gold); }
 .trend-month { font-weight: 700; color: var(--ink); font-size: 13px; margin-top: 4px; }
-.trend-nums { font-size: 11px; color: var(--muted); line-height: 1.35; }
+.trend-nums { font-size: 14px; color: var(--ink-soft); line-height: 1.4; margin-top: 2px; white-space: nowrap; }
+.trend-nums b { color: var(--ink); }
 .legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
 .legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
 
@@ -196,4 +198,5 @@ footer {
   .dash-grid, .cols, .cols-wide { grid-template-columns: 1fr; }
   .donut-wrap { flex-direction: column; align-items: flex-start; }
   .whatif-out { grid-template-columns: 1fr 1fr; }
+  .whatif-out dd { font-size: 21px; }
 }

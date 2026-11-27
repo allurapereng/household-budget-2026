@@ -9,10 +9,16 @@ export function trendsHTML() {
     const left = m.income - m.spent - m.saved;
     const bar = (v, cls) =>
       `<div class="trend-bar ${cls}" style="height:${Math.max(4, Math.round((v / max) * 120))}px" title="${fmtShort(v)}"></div>`;
+    // Under the bars only the leftover is printed, large: at contact-sheet
+    // size (768x480) three small lines per month turned into texture. The
+    // exact Masuk/Keluar figures stay on the bars' tooltips and, for
+    // November, on the hero cards. "Rp" is dropped here — space is tight
+    // and every other figure on the page carries it.
+    const leftShort = fmtShort(left).replace(/^Rp /, '');
     return `<div class="trend-col">
       <div class="trend-bars">${bar(m.income, 'b-inc')}${bar(m.spent, 'b-spent')}${bar(m.saved, 'b-saved')}</div>
       <div class="trend-month">${m.month}</div>
-      <div class="trend-nums">Masuk ${fmtShort(m.income)}<br>Keluar ${fmtShort(m.spent)}<br>Sisa ${fmtShort(left)}</div>
+      <div class="trend-nums">Sisa <b>${leftShort}</b></div>
     </div>`;
   }).join('');
   return `<div class="trend">${rows}</div>
